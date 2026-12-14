@@ -167,6 +167,7 @@ npx wrangler pages deploy dist --project-name musical-time --branch main
 Notes:
 
 - Cloudflare Pages caps individual files at 25 MB; the largest movement MP3 is 12.9 MB, so the whole build (≈49 MB) deploys as-is.
+- Run the deploy command from the repo root so `functions/` is included. `functions/audio/[[path]].js` answers Range requests with 206; without it Pages returns the whole file and the progress bar cannot seek. To test it locally: `npx wrangler pages dev dist`.
 - `node_modules/`, `dist/` and `.DS_Store` are git-ignored; `dist/` is committed nowhere and built at deploy time.
 - On macOS, `wrangler login` needs `NO_PROXY=localhost,127.0.0.1` if a system proxy is active, otherwise the OAuth callback is hijacked.
 

@@ -6,3 +6,4 @@ dist/
 .env.local
 bridge/node_modules/
 .Ulysses-Group.plist
+.wrangler/
